@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Scanner Flex</title>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+<body>
+
+<h2>Escanear QR</h2>
+
+<div id="reader" style="width:400px"></div>
+
+<h3>Resultado:</h3>
+<pre id="resultado"></pre>
+
+<script>
+function onScanSuccess(decodedText) {
+    document.getElementById("resultado").textContent = decodedText;
+}
+
+const html5QrCodeScanner = new Html5QrcodeScanner(
+    "reader",
+    { fps: 10, qrbox: 250 }
+);
+
+html5QrCodeScanner.render(onScanSuccess);
+</script>
+
+</body>
+</html>
